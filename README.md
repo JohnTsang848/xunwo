@@ -86,14 +86,16 @@ open index.html
 目录：
 
 ```
-index.html              # 整个应用（唯一必需文件）
+index.html              # 整个应用（唯一必需文件，约 430 KB）
 android/                # WebView 壳：Manifest / MainActivity.java / res / build-apk.sh
 tools/make-icons.py     # 由一张 1024px 源图生成各平台图标
 docs/上传到GitHub.md     # 从零把本项目发到 GitHub 的完整步骤
 ```
 
+> `index.html`、`assets/icon-1024.png`（图标源图）与截图体积较大，需在网页端拖一次上传（约 30 秒），步骤见 [docs/上传到GitHub.md](docs/上传到GitHub.md) 第 3 步。
+>
 > macOS 桌面版是原生 Swift + WKWebView 外壳（不是 Electron，约 130 KB），这部分源码暂未开源。
 
 ## 许可
 
-[MIT](LICENSE) —— 随便用、随便改，别拿去做付费算命就行。
+[MIT](LICENSE)
