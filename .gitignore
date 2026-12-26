@@ -11,3 +11,7 @@ build-apk/assets/
 *.dmg
 # 安装包不入库，走 Releases
 *.apk
+
+# 授权私钥绝不入库
+tools/keys/
+*.pem
