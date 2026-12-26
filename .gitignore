@@ -1,0 +1,13 @@
+# 打包中间产物
+build-apk/out/
+build-apk/stage/
+build-apk/gen/
+build-apk/res.zip
+build-apk/assets/
+*.apk.idsig
+*.jks
+# macOS
+.DS_Store
+*.dmg
+# 安装包不入库，走 Releases
+*.apk
