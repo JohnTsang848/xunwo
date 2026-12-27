@@ -1,8 +1,8 @@
-# 把「寻我」发到 GitHub：完整流程
+# 把「粤芽推测」发到 GitHub：完整流程
 
 仓库已经建好：**https://github.com/JohnTsang848/xunwo**（public）。
 
-代码类文件（HTML/Java/脚本）都能直接推上去；**安装包和截图是二进制**，只能走网页端拖拽或命令行 `gh` 上传。所以下面把流程拆成「一次性配置 → 推代码 → 传安装包 → 发 Release → 以后怎么更新」。
+代码类文件（HTML/Java/Swift/脚本）都能用 API 直接推上去；**安装包和截图是二进制**，只能走网页端拖拽或命令行 `gh` 上传。所以下面把流程拆成「一次性配置 → 推代码 → 传安装包 → 发 Release → 以后怎么更新」。
 
 ---
 
@@ -32,15 +32,15 @@ cd xunwo
 
 ---
 
-## 2. 推代码（纯文本）
+## 2. 推代码（纯文本，可直接走 API / git push）
 
 仓库里应该有这些文件：
 
 ```
-index.html                    整个应用（图标已内联，单文件即可运行）
+粤芽推测-试用版.html               试用版（仓库唯一可运行的文件；完整版 index.html 不入库）
 README.md  LICENSE  .gitignore
 android/AndroidManifest.xml
-android/src/com/xunwo/app/MainActivity.java
+android/src/com/yueya/app/MainActivity.java
 android/res/values/{strings,colors,styles}.xml
 android/res/mipmap-anydpi-v26/ic_launcher.xml
 android/build-apk.sh
@@ -52,7 +52,7 @@ docs/上传到GitHub.md
 
 ```bash
 git add .
-git commit -m "feat: 寻我 v1.0.0 —— 单文件命理与人格测试工具"
+git commit -m "feat: 粤芽推测 v1.0.0 —— 单文件命理与人格测试工具"
 git branch -M main
 git push -u origin main
 ```
@@ -63,14 +63,14 @@ git push -u origin main
 
 ## 3. 传二进制（安装包、图标、截图）
 
-以下文件仓库里没有，需要手动放进去一次：
+以下 4 类文件仓库里没有，需要手动放进去一次：
 
 | 本地文件 | 仓库路径 | 说明 |
 | --- | --- | --- |
 | `assets/icon-1024.png` | `assets/icon-1024.png` | 图标源图；`tools/make-icons.py` 靠它生成各平台图标 |
 | 应用截图 | `docs/screenshots/home.png` 等 | README 里展示用，建议 1240px 宽、JPEG 压缩 |
-| `寻我-1.0.0-arm64.dmg` | **不进仓库**，见第 4 步 | 3.6 MB，放 Release 附件 |
-| `寻我-1.0.0.apk` | **不进仓库**，见第 4 步 | 0.9 MB，放 Release 附件 |
+| `粤芽推测-1.0.0-arm64.dmg` | **不进仓库**，见第 4 步 | 3.6 MB，放 Release 附件 |
+| `粤芽推测-1.0.0.apk` | **不进仓库**，见第 4 步 | 0.9 MB，放 Release 附件 |
 
 上传方式（网页端最省事）：仓库页 → `Add file` → `Upload files` → 拖 `assets/`、`docs/screenshots/` 两个文件夹 → `Commit changes`。
 
@@ -92,10 +92,10 @@ git tag v1.0.0
 git push origin v1.0.0
 
 gh release create v1.0.0 \
-  "寻我-1.0.0-arm64.dmg" \
-  "寻我-1.0.0.apk" \
-  --title "寻我 1.0.0" \
-  --notes "首个公开版本：八字、周易六十四卦、MBTI、霍兰德、IQ、EQ 六模块；每个测试 24 小时免费 2 次。"
+  "粤芽推测-1.0.0-arm64.dmg" \
+  "粤芽推测-1.0.0.apk" \
+  --title "粤芽推测 1.0.0" \
+  --notes "首个公开版本：八字、周易六十四卦、16 型人格、职业兴趣、IQ、EQ 六模块；每个测试 24 小时免费 2 次。"
 ```
 
 **网页端做法**：仓库页 → 右侧 `Releases` → `Create a new release` → 选择标签 `v1.0.0`（没有就新建）→ 填标题与说明 → 把 dmg/apk 拖进 `Attach binaries` 框 → `Publish release`。
@@ -109,7 +109,7 @@ gh release create v1.0.0 \
 `docs/screenshots/home.png` 传上去以后，README 顶部加：
 
 ```markdown
-![寻我 首页](docs/screenshots/home.png)
+![粤芽推测 首页](docs/screenshots/home.png)
 ```
 
 GitHub 会自动渲染仓库内的相对路径图片。
@@ -128,13 +128,14 @@ GitHub 会自动渲染仓库内的相对路径图片。
 # 2) 重新出 APK
 cd android && VERSION=1.0.1 ./build-apk.sh && cd ..
 
-# 3) macOS 出 dmg（在 Mac 上：套壳 → 签名 → hdiutil）
+# 3) macOS 出 dmg（在 Mac 上，见 macos/build-mac.sh）
+#    ./build-mac.sh   → 粤芽推测-1.0.1-arm64.dmg
 
 # 4) 提交 + 打 tag + 发新版
 git add -A && git commit -m "release: v1.0.1" && git push
 git tag v1.0.1 && git push origin v1.0.1
-gh release create v1.0.1 "寻我-1.0.1-arm64.dmg" "寻我-1.0.1.apk" \
-  --title "寻我 1.0.1" --notes "更新说明……"
+gh release create v1.0.1 "粤芽推测-1.0.1-arm64.dmg" "粤芽推测-1.0.1.apk" \
+  --title "粤芽推测 1.0.1" --notes "更新说明……"
 ```
 
 **注意**：
@@ -144,9 +145,9 @@ gh release create v1.0.1 "寻我-1.0.1-arm64.dmg" "寻我-1.0.1.apk" \
 
 ---
 
-## 附：仓库描述与话题
+## 附：仓库名、描述、话题
 
-在仓库页右上 `About` 里补：
+建议在仓库页右上 `About` 里补：
 
-- Description：`寻我 —— 一个 HTML 文件，六种认识自己的方式：八字 · 周易 · MBTI · 霍兰德 · IQ · EQ`
-- Topics：`mbti` `iching` `bazi` `webview` `single-file` `offline` `chinese` `personality-test`
+- Description：`粤芽推测 —— 一个 HTML 文件，六种认识自己的方式：八字 · 周易 · 16 型人格 · 职业兴趣 · IQ · EQ`
+- Topics：`jungian` `riasec` `iching` `bazi` `webview` `single-file` `offline` `chinese` `personality-test`
