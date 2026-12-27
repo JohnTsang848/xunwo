@@ -1,6 +1,6 @@
 # 把「粤芽推测」发到 GitHub：完整流程
 
-仓库已经建好：**https://github.com/JohnTsang848/xunwo**（public）。
+仓库已经建好：**https://github.com/JohnTsang848/yueyatest**（public），站点地址 **https://johntsang848.github.io/yueyatest/**。
 
 代码类文件（HTML/Java/Swift/脚本）都能用 API 直接推上去；**安装包和截图是二进制**，只能走网页端拖拽或命令行 `gh` 上传。所以下面把流程拆成「一次性配置 → 推代码 → 传安装包 → 发 Release → 以后怎么更新」。
 
@@ -24,8 +24,8 @@ gh auth status         # 看到 Logged in to github.com as JohnTsang848 即可
 ## 1. 把仓库拉到本地
 
 ```bash
-gh repo clone JohnTsang848/xunwo
-cd xunwo
+gh repo clone JohnTsang848/yueyatest
+cd yueyatest
 ```
 
 **网页端做法**：仓库页 → `Code` → `Download ZIP`，解压后在里面操作。
@@ -37,13 +37,15 @@ cd xunwo
 仓库里应该有这些文件：
 
 ```
-粤芽推测-试用版.html               试用版（仓库唯一可运行的文件；完整版 index.html 不入库）
-README.md  LICENSE  .gitignore
+index.html              # 试用版入口（= Pages 首页）
+screenshots/home.jpg
+README.md  LICENSE  .gitignore  .nojekyll  robots.txt
 android/AndroidManifest.xml
 android/src/com/yueya/app/MainActivity.java
 android/res/values/{strings,colors,styles}.xml
 android/res/mipmap-anydpi-v26/ic_launcher.xml
 android/build-apk.sh
+tools/build_trial.py
 tools/make-icons.py
 docs/上传到GitHub.md
 ```
@@ -68,20 +70,11 @@ git push -u origin main
 | 本地文件 | 仓库路径 | 说明 |
 | --- | --- | --- |
 | `assets/icon-1024.png` | `assets/icon-1024.png` | 图标源图；`tools/make-icons.py` 靠它生成各平台图标 |
-| 应用截图 | `docs/screenshots/home.png` 等 | README 里展示用，建议 1240px 宽、JPEG 压缩 |
-| `粤芽推测-1.0.0-arm64.dmg` | **不进仓库**，见第 4 步 | 3.6 MB，放 Release 附件 |
-| `粤芽推测-1.0.0.apk` | **不进仓库**，见第 4 步 | 0.9 MB，放 Release 附件 |
+| 应用截图 | `screenshots/home.jpg` | README 里展示用 |
+| `粤芽推测-1.0.0-arm64.dmg` | **不进仓库**，见第 4 步 | 放 Release 附件 |
+| `粤芽推测-1.0.0.apk` | **不进仓库**，见第 4 步 | 放 Release 附件 |
 
-上传方式（网页端最省事）：仓库页 → `Add file` → `Upload files` → 拖 `assets/`、`docs/screenshots/` 两个文件夹 → `Commit changes`。
-
-命令行等价做法：
-
-```bash
-mkdir -p assets docs/screenshots
-cp ~/Desktop/icon-1024.png assets/
-cp ~/Desktop/home.png docs/screenshots/
-git add assets docs/screenshots && git commit -m "chore: 图标与截图" && git push
-```
+上传方式（网页端最省事）：仓库页 → `Add file` → `Upload files` → 拖 `assets/`、`screenshots/` 两个文件夹 → `Commit changes`。
 
 ---
 
@@ -100,19 +93,17 @@ gh release create v1.0.0 \
 
 **网页端做法**：仓库页 → 右侧 `Releases` → `Create a new release` → 选择标签 `v1.0.0`（没有就新建）→ 填标题与说明 → 把 dmg/apk 拖进 `Attach binaries` 框 → `Publish release`。
 
-发完之后 `https://github.com/JohnTsang848/xunwo/releases` 就是对外下载页，README 里的下载链接已经指向它。
+发完之后 `https://github.com/JohnTsang848/yueyatest/releases` 就是对外下载页，README 里的下载链接已经指向它。
 
 ---
 
-## 5. 在 README 里放截图（可选但建议）
+## 5. GitHub Pages（站点上线）
 
-`docs/screenshots/home.png` 传上去以后，README 顶部加：
+仓库页 → `Settings` → 左侧 `Pages` → Source 选 **Deploy from a branch** → Branch 选 **main**、目录选 **/ (root)** → `Save`。
 
-```markdown
-![粤芽推测 首页](docs/screenshots/home.png)
-```
+保存后顶部会出现绿条 `Your site is live at https://johntsang848.github.io/yueyatest/`，首次构建约 1–5 分钟。
 
-GitHub 会自动渲染仓库内的相对路径图片。
+**判据**：`https://johntsang848.github.io/yueyatest/screenshots/home.jpg` 能直接打开，就说明构建成功（图片和首页一起发布）。
 
 ---
 
@@ -128,8 +119,7 @@ GitHub 会自动渲染仓库内的相对路径图片。
 # 2) 重新出 APK
 cd android && VERSION=1.0.1 ./build-apk.sh && cd ..
 
-# 3) macOS 出 dmg（在 Mac 上，见 macos/build-mac.sh）
-#    ./build-mac.sh   → 粤芽推测-1.0.1-arm64.dmg
+# 3) macOS 出 dmg（在 Mac 上，见 rebuild-dmg-mac.sh）
 
 # 4) 提交 + 打 tag + 发新版
 git add -A && git commit -m "release: v1.0.1" && git push
@@ -140,14 +130,13 @@ gh release create v1.0.1 "粤芽推测-1.0.1-arm64.dmg" "粤芽推测-1.0.1.apk"
 
 **注意**：
 
-- APK 换了 keystore 就等于换了签名，老用户无法覆盖安装。`build-apk.sh` 首次会生成 `android/build/xunwo.jks`，**这个 keystore 要单独备份**（已在 `.gitignore`，绝不入库）。
+- APK 签名证书是 `android/build/xunwo.jks`（别名 xunwo，口令 xunwo123）。这个文件名和仓库名无关，改名不影响它；但它**绝不能在仓库外丢失**，丢了就发不了升级版（已在 `.gitignore`，绝不入库）。
 - dmg 里的 app 是 ad-hoc 签名（`codesign -s -`），没做 Apple 公证，所以首次打开要右键 → 打开；想彻底消掉这个提示需要 99 美元/年的 Apple Developer 账号 + `notarytool` 公证，个人项目没必要。
 
 ---
 
 ## 附：仓库名、描述、话题
 
-建议在仓库页右上 `About` 里补：
-
+- 仓库名：`yueyatest`
 - Description：`粤芽推测 —— 一个 HTML 文件，六种认识自己的方式：八字 · 周易 · 16 型人格 · 职业兴趣 · IQ · EQ`
 - Topics：`jungian` `riasec` `iching` `bazi` `webview` `single-file` `offline` `chinese` `personality-test`

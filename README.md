@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><img src="https://johntsang848.github.io/xunwo/screenshots/home.jpg" width="900" alt="粤芽推测 首页"><br><sub>首页：六个模块，每个测试 24 小时内免费 2 次</sub></p>
+<p align="center"><img src="https://johntsang848.github.io/yueyatest/screenshots/home.jpg" width="900" alt="粤芽推测 首页"><br><sub>首页：六个模块，每个测试 24 小时内免费 2 次</sub></p>
 
 ---
 
@@ -39,7 +39,7 @@
 
 | 形态 | 在哪 | 额度 | 模块 |
 | --- | --- | --- | --- |
-| **试用版** | 仓库根目录的 `index.html`，即[在线版](https://johntsang848.github.io/xunwo/) | 每测试 24 小时内 2 次 | 八字、周易、16 型人格、职业兴趣（题量裁剪），IQ / EQ 不提供 |
+| **试用版** | 仓库根目录的 `index.html`，即[在线版](https://johntsang848.github.io/yueyatest/) | 每测试 24 小时内 2 次 | 八字、周易、16 型人格、职业兴趣（题量裁剪），IQ / EQ 不提供 |
 | **免费版** | dmg / apk（未激活） | 每测试 24 小时内 2 次 | 全部六个模块、全部题量 |
 | **解锁版** | 同一个 dmg / apk，输入授权码后 | 不限次数 | 全部六个模块、全部题量 |
 
@@ -50,7 +50,7 @@
 
 ## 下载与安装
 
-> 安装包见 [Releases](https://github.com/JohnTsang848/xunwo/releases)。
+> 安装包见 [Releases](https://github.com/JohnTsang848/yueyatest/releases)。
 > 本仓库**只分发试用版**，不含完整版源码：完整版以安装包形式发布。
 
 ### macOS（Apple Silicon / M 系列）
@@ -72,7 +72,7 @@
 
 ### 网页
 
-直接访问 **https://johntsang848.github.io/xunwo/** —— 不需要下载、不需要注册，打开就是完整界面的试用版（GitHub Pages 托管，纯静态、零后端）。
+直接访问 **https://johntsang848.github.io/yueyatest/** —— 不需要下载、不需要注册，打开就是完整界面的试用版（GitHub Pages 托管，纯静态、零后端）。
 
 也可以把仓库里的 `index.html` 下载到本地双击打开，效果完全一样。
 
@@ -98,7 +98,7 @@
 
 只借用公开的心理学类型学与职业兴趣理论：四组偏好（E/I、S/N、T/F、J/P）、荣格 16 型的四字母类型编码、RIASEC 六型等**学术概念本身不受版权保护**。本项目**不复制、不改写**任何受版权保护的官方量表题目、计分手册或报告文本。
 
-因此这些测验**不是任何官方量表**：没有常模、没有信效度检验，不能用于临床诊断、人才选拔或任何高利害决策，结果只作自我省思的参考。
+因此这些测验**不是任何官方量表**：没有常模、没有信效度检验，不能用于临床诊断、人才选拔或任何高利害决策，结果只作结果只作自我省思的参考。
 
 本项目与 Myers & Briggs Foundation 及 The Myers-Briggs Company 无任何关联，未获其授权或背书。MBTI® 与 Myers-Briggs® 是 Myers & Briggs Foundation 在美国及其他国家的注册商标；本项目仅在此处为指明权利归属而提及该商标，**不将其用作产品名称、服务名称或标识**。
 
