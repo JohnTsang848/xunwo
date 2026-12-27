@@ -10,7 +10,7 @@
 
 </div>
 
-![粤芽推测 首页](docs/screenshots/home.png)
+<p align="center"><img src="https://johntsang848.github.io/xunwo/screenshots/home.jpg" width="900" alt="粤芽推测 首页"><br><sub>首页：六个模块，每个测试 24 小时内免费 2 次</sub></p>
 
 ---
 
@@ -39,7 +39,7 @@
 
 | 形态 | 在哪 | 额度 | 模块 |
 | --- | --- | --- | --- |
-| **试用版** | 仓库里的 `粤芽推测-试用版.html` / 在线演示 | 每测试 24 小时内 2 次 | 八字、周易、16 型人格、职业兴趣（题量裁剪），IQ / EQ 不提供 |
+| **试用版** | 仓库根目录的 `index.html`，即[在线版](https://johntsang848.github.io/xunwo/) | 每测试 24 小时内 2 次 | 八字、周易、16 型人格、职业兴趣（题量裁剪），IQ / EQ 不提供 |
 | **免费版** | dmg / apk（未激活） | 每测试 24 小时内 2 次 | 全部六个模块、全部题量 |
 | **解锁版** | 同一个 dmg / apk，输入授权码后 | 不限次数 | 全部六个模块、全部题量 |
 
@@ -72,7 +72,9 @@
 
 ### 网页
 
-用浏览器打开仓库根目录的 `粤芽推测-试用版.html`，或直接访问在线演示版。
+直接访问 **https://johntsang848.github.io/xunwo/** —— 不需要下载、不需要注册，打开就是完整界面的试用版（GitHub Pages 托管，纯静态、零后端）。
+
+也可以把仓库里的 `index.html` 下载到本地双击打开，效果完全一样。
 
 ## 解锁完整版
 
@@ -109,10 +111,11 @@
 ## 仓库结构
 
 ```
-粤芽推测-试用版.html          # 试用版（本仓库唯一可运行的应用文件）
+index.html              # 试用版入口（即 GitHub Pages 首页，本仓库唯一可运行的应用文件）
+screenshots/home.jpg    # README 顶部截图
 android/                # WebView 壳：Manifest / MainActivity.java / res / build-apk.sh
 tools/license_sign.py   # 授权码签发 / 校验（ECDSA P-256）
-tools/build_trial.py    # 由完整版生成试用版（需本地自备完整版 index.html）
+tools/build_trial.py    # 由完整版裁出试用版 index.html（需本地自备完整版）
 tools/make-icons.py     # 由一张 1024px 源图生成各平台图标
 docs/版本与授权码.md      # 免费版 / 解锁版 / 试用版的机制与边界
 docs/上传到GitHub.md     # 从零把本项目发到 GitHub 的完整步骤
@@ -123,8 +126,8 @@ docs/上传到GitHub.md     # 从零把本项目发到 GitHub 的完整步骤
 ## 开发
 
 ```bash
-# 试用版：在你自己拥有完整版 index.html 的目录下执行
-python3 tools/build_trial.py
+# 试用版：把本地完整版喂给脚本，输出可直接发布的 index.html
+python3 tools/build_trial.py --src 八字测算.html --out index.html
 
 # Android：见 android/build-apk.sh（aapt2 + ecj + d8 + apksigner，无需 Gradle）
 
