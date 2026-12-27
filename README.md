@@ -10,6 +10,8 @@
 
 </div>
 
+![粤芽推测 首页](docs/screenshots/home.png)
+
 ---
 
 ## 这是什么
